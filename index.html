@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Vignesh! 🎉</title>
+    <!-- Official Google Noto Color Emoji Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+    <!-- Lightweight Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="rain-container" class="rain-container active"></div>
+
+    <div class="birthday-card">
+        
+        <!-- Scene 1: Opening Screen -->
+        <div id="screen-1" class="screen active">
+            <h1 class="custom-title">HAPPY BIRTHDAY MY NGAAAAAAAAAAAAAAAAA</h1>
+            <p class="custom-subtitle">Make a wish & blow the candle 🕯️</p>
+            
+            <div class="asset-container" id="cake-container">
+                <!-- Lit Cake SVG -->
+                <svg id="cake-lit-svg" class="aesthetic-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="175" rx="75" ry="12" fill="rgba(0,0,0,0.4)"/>
+                    <rect x="35" y="115" width="130" height="55" rx="10" fill="#ff8fa3"/>
+                    <path d="M35 125 Q50 140 65 125 T95 125 T125 125 T165 125 L165 115 Q165 105 155 105 L45 105 Q35 105 35 115 Z" fill="#fff0f3"/>
+                    <rect x="55" y="75" width="90" height="40" rx="8" fill="#ffb3c1"/>
+                    <path d="M55 83 Q68 95 80 83 T105 83 T130 83 T145 83 L145 75 Q145 67 137 67 L63 67 Q55 67 55 75 Z" fill="#ffffff"/>
+                    <!-- Candles -->
+                    <rect x="75" y="42" width="8" height="26" rx="2" fill="#ffd166"/>
+                    <rect x="96" y="38" width="8" height="30" rx="2" fill="#ff4d6d"/>
+                    <rect x="117" y="42" width="8" height="26" rx="2" fill="#06d6a0"/>
+                    <!-- Flames -->
+                    <path class="flame" d="M79 25 Q84 35 79 41 Q74 35 79 25" fill="#ffbe0b"/>
+                    <path class="flame" d="M100 20 Q105 30 100 37 Q95 30 100 20" fill="#ffbe0b"/>
+                    <path class="flame" d="M121 25 Q126 35 121 41 Q116 35 121 25" fill="#ffbe0b"/>
+                </svg>
+
+                <!-- Unlit Cake SVG (Hidden initially) -->
+                <svg id="cake-unlit-svg" class="aesthetic-img" style="display:none;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="175" rx="75" ry="12" fill="rgba(0,0,0,0.4)"/>
+                    <rect x="35" y="115" width="130" height="55" rx="10" fill="#ff8fa3"/>
+                    <path d="M35 125 Q50 140 65 125 T95 125 T125 125 T165 125 L165 115 Q165 105 155 105 L45 105 Q35 105 35 115 Z" fill="#fff0f3"/>
+                    <rect x="55" y="75" width="90" height="40" rx="8" fill="#ffb3c1"/>
+                    <path d="M55 83 Q68 95 80 83 T105 83 T130 83 T145 83 L145 75 Q145 67 137 67 L63 67 Q55 67 55 75 Z" fill="#ffffff"/>
+                    <rect x="75" y="42" width="8" height="26" rx="2" fill="#ffd166"/>
+                    <rect x="96" y="38" width="8" height="30" rx="2" fill="#ff4d6d"/>
+                    <rect x="117" y="42" width="8" height="26" rx="2" fill="#06d6a0"/>
+                    <!-- Smoke wisps -->
+                    <path d="M79 38 Q74 30 80 22 T78 10" stroke="#e0e0e0" stroke-width="2" fill="none" opacity="0.7"/>
+                    <path d="M100 34 Q106 25 99 17 T102 6" stroke="#e0e0e0" stroke-width="2" fill="none" opacity="0.7"/>
+                    <path d="M121 38 Q116 30 122 22 T120 10" stroke="#e0e0e0" stroke-width="2" fill="none" opacity="0.7"/>
+                </svg>
+            </div>
+
+            <button id="blow-btn" class="aesthetic-btn" onclick="blowCandleAndCelebrate()">CLICK TO BLOW</button>
+        </div>
+
+        <!-- Scene 2: The Proposal Prompt -->
+        <div id="screen-2" class="screen">
+            <h1 class="custom-title">PLEASE ACCEPT</h1>
+            <p class="custom-subtitle">Will you accept my gift, bro?</p>
+            
+            <div class="asset-container">
+                <!-- Happy Blob SVG -->
+                <svg id="blob-happy-svg" class="aesthetic-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 160 C25 100 45 40 100 40 C155 40 175 100 160 160 C145 178 55 178 40 160 Z" fill="#fff0f3"/>
+                    <circle cx="75" cy="95" r="7" fill="#3b020c"/>
+                    <circle cx="125" cy="95" r="7" fill="#3b020c"/>
+                    <circle cx="60" cy="110" r="10" fill="#ff8fa3" opacity="0.6"/>
+                    <circle cx="140" cy="110" r="10" fill="#ff8fa3" opacity="0.6"/>
+                    <path d="M88 115 Q100 128 112 115" stroke="#3b020c" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+
+                <!-- Crying Blob SVG -->
+                <svg id="blob-crying-svg" class="aesthetic-img" style="display:none;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 160 C25 100 45 40 100 40 C155 40 175 100 160 160 C145 178 55 178 40 160 Z" fill="#e5d4d8"/>
+                    <circle cx="75" cy="95" r="7" fill="#3b020c"/>
+                    <circle cx="125" cy="95" r="7" fill="#3b020c"/>
+                    <path d="M72 102 L68 145" stroke="#4cc9f0" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M128 102 L132 145" stroke="#4cc9f0" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M88 126 Q100 112 112 126" stroke="#3b020c" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+
+            <div class="btn-group">
+                <button class="aesthetic-btn" onclick="goToScreen(3)">YES</button>
+                <button id="no-btn" class="aesthetic-btn no-btn" 
+                        onmouseenter="startCinematicSadness()" 
+                        onmouseleave="stopCinematicSadness()" 
+                        ontouchstart="startCinematicSadness()" 
+                        ontouchend="stopCinematicSadness()">NO</button>
+            </div>
+        </div>
+
+        <!-- Scene 3: Gift Selection (Letter + Vroom Vroom Car) -->
+        <div id="screen-3" class="screen">
+            <h1 class="custom-title">CHOOSE A GIFT 🎁</h1>
+            <p class="custom-subtitle">Pick something sick, bro...</p>
+            
+            <div class="gift-grid">
+                <div id="gift-letter-card" class="gift-item" onclick="chooseEnvelope()">
+                    <svg class="gift-img" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="15" width="100" height="70" rx="8" fill="#fff0f3" stroke="#ff4d6d" stroke-width="3"/>
+                        <path d="M10 20 L60 58 L110 20" fill="none" stroke="#ff4d6d" stroke-width="3"/>
+                        <circle cx="60" cy="54" r="10" fill="#ff4d6d"/>
+                    </svg>
+                    <span class="gift-label">Letter ✉️</span>
+                </div>
+                <div id="gift-car-card" class="gift-item" onclick="openCarScene()">
+                    <svg class="gift-img" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Spoiler -->
+                        <path d="M15 48 L22 32 L32 32 L28 48 Z" fill="#1c070b" stroke="#ff4d6d" stroke-width="2"/>
+                        <!-- Car Body -->
+                        <path d="M20 68 L28 48 L55 44 L80 28 L120 28 L142 48 L150 56 L148 68 Z" fill="#e63946"/>
+                        <!-- Windows -->
+                        <path d="M62 44 L82 32 L115 32 L130 44 Z" fill="#1d3557"/>
+                        <!-- Headlight -->
+                        <ellipse cx="144" cy="55" rx="6" ry="3" fill="#fff3b0"/>
+                        <!-- Wheels -->
+                        <circle cx="48" cy="68" r="14" fill="#111" stroke="#555" stroke-width="3"/>
+                        <circle cx="48" cy="68" r="6" fill="#bbb"/>
+                        <circle cx="122" cy="68" r="14" fill="#111" stroke="#555" stroke-width="3"/>
+                        <circle cx="122" cy="68" r="6" fill="#bbb"/>
+                    </svg>
+                    <span class="gift-label">vroom vroom 🏎️</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 4: Envelope Intro -->
+        <div id="screen-4" class="screen">
+            <h1 class="custom-title">A LETTER FOR YOU ✉️</h1>
+            <p class="custom-subtitle">Psst... Click the envelope to open it!</p>
+            
+            <div class="asset-container clickable-envelope" onclick="openTheLetter()">
+                <svg class="aesthetic-img pulse-animation" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="15" width="100" height="70" rx="8" fill="#fff0f3" stroke="#ff4d6d" stroke-width="3"/>
+                    <path d="M10 20 L60 58 L110 20" fill="none" stroke="#ff4d6d" stroke-width="3"/>
+                    <circle cx="60" cy="54" r="10" fill="#ff4d6d"/>
+                </svg>
+            </div>
+
+            <button class="aesthetic-btn" onclick="goToScreen(3)">Go Back 🔙</button>
+        </div>
+
+        <!-- Scene 5: The Actual Scrollable Letter -->
+        <div id="screen-5" class="screen">
+            <h1 class="custom-title">did i cook?? 🔥</h1>
+            
+            <div class="letter-scroll-container">
+                <div class="letter-paper">
+                    <div id="long-letter-content" class="letter-text"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <button class="aesthetic-btn" onclick="goBackFromLetter()">Back to Gifts 📜</button>
+            </div>
+        </div>
+
+        <!-- Scene 6: Car Reveal ("vroom vroom") -->
+        <div id="screen-6" class="screen">
+            <h1 class="custom-title">VROOM VROOM 🏎️💨</h1>
+            <p class="custom-subtitle">givng u a whip digitally cuz i cant buy u a real one yet 😭</p>
+            
+            <div class="asset-container">
+                <svg class="aesthetic-img flower-bounce" style="width: 170px;" viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 48 L22 32 L32 32 L28 48 Z" fill="#1c070b" stroke="#ff4d6d" stroke-width="2"/>
+                    <path d="M20 68 L28 48 L55 44 L80 28 L120 28 L142 48 L150 56 L148 68 Z" fill="#e63946"/>
+                    <path d="M62 44 L82 32 L115 32 L130 44 Z" fill="#1d3557"/>
+                    <ellipse cx="144" cy="55" rx="6" ry="3" fill="#fff3b0"/>
+                    <circle cx="48" cy="68" r="14" fill="#111" stroke="#555" stroke-width="3"/>
+                    <circle cx="48" cy="68" r="6" fill="#bbb"/>
+                    <circle cx="122" cy="68" r="14" fill="#111" stroke="#555" stroke-width="3"/>
+                    <circle cx="122" cy="68" r="6" fill="#bbb"/>
+                </svg>
+            </div>
+
+            <div class="flower-banner">
+                may u drive ur dream car one day bro 🔥🏁
+            </div>
+
+            <button class="aesthetic-btn" onclick="closeCarScene()">Back to Gifts 🔙</button>
+        </div>
+
+        <!-- Scene 7: Final Celebration Screen -->
+        <div id="screen-7" class="screen">
+            <h1 class="custom-title" style="font-size: 34px; margin-bottom: 8px;">HAPPY BIRTHDAY AGAINNNN 🔥🎉</h1>
+            <p class="custom-subtitle">You've opened all your gifts, Vignesh! Have a blast bro...</p>
+            
+            <div class="asset-container">
+                <svg class="aesthetic-img flower-bounce" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="175" rx="75" ry="12" fill="rgba(0,0,0,0.4)"/>
+                    <rect x="35" y="115" width="130" height="55" rx="10" fill="#ff8fa3"/>
+                    <path d="M35 125 Q50 140 65 125 T95 125 T125 125 T165 125 L165 115 Q165 105 155 105 L45 105 Q35 105 35 115 Z" fill="#fff0f3"/>
+                    <rect x="55" y="75" width="90" height="40" rx="8" fill="#ffb3c1"/>
+                    <path d="M55 83 Q68 95 80 83 T105 83 T130 83 T145 83 L145 75 Q145 67 137 67 L63 67 Q55 67 55 75 Z" fill="#ffffff"/>
+                    <rect x="75" y="42" width="8" height="26" rx="2" fill="#ffd166"/>
+                    <rect x="96" y="38" width="8" height="30" rx="2" fill="#ff4d6d"/>
+                    <rect x="117" y="42" width="8" height="26" rx="2" fill="#06d6a0"/>
+                    <path d="M79 25 Q84 35 79 41 Q74 35 79 25" fill="#ffbe0b"/>
+                    <path d="M100 20 Q105 30 100 37 Q95 30 100 20" fill="#ffbe0b"/>
+                    <path d="M121 25 Q126 35 121 41 Q116 35 121 25" fill="#ffbe0b"/>
+                </svg>
+            </div>
+
+            <div class="flower-banner" style="font-size: 18px; margin-top: 10px;">
+                Stay winning always, legend! 🏆✨
+            </div>
+
+            <button class="aesthetic-btn" onclick="resetExperience()" style="margin-top: 10px;">Replay Experience ✨</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
